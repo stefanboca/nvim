@@ -5,5 +5,5 @@ when:
 engine: nixery
 
 steps:
-  - name: "Run flake check"
-    command: nix flake check
+  - name: "nix flake check"
+    command: nix flake check --show-trace

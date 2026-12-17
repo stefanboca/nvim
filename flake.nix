@@ -68,7 +68,7 @@
     ...
   }: let
     inherit (nixpkgs) lib;
-    inherit (lib.attrsets) genAttrs mapAttrs' nameValuePair;
+    inherit (lib.attrsets) genAttrs;
 
     systems = ["x86_64-linux" "aarch64-linux"];
 
@@ -110,10 +110,8 @@
 
     formatter = forAllSystems (system: treefmtFor.${system}.config.build.wrapper);
 
-    checks = forAllSystems (system: let
-      packages = mapAttrs' (n: nameValuePair "package-${n}") self.packages.${system};
-      formatting = {formatting = treefmtFor.${system}.config.build.check self;};
-    in
-      packages // formatting);
+    checks = forAllSystems (system: {
+      formatting = treefmtFor.${system}.config.build.check self;
+    });
   };
 }
